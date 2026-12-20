@@ -53,6 +53,16 @@
   a.blog-card { text-decoration: none; display: block; }
   .blog-more { display: inline-block; margin-top: 1.2rem; color: var(--gold); font-size: 0.72rem; letter-spacing: 0.2em; }
   @media (max-width: 768px) { .blog-grid { grid-template-columns: 1fr; } }
+  .field-notes { max-width: 900px; margin: 0 auto 4rem; }
+  .field-notes-intro { font-size: 0.85rem; color: var(--text-muted); line-height: 2; margin: 1rem 0 1.6rem; }
+  .field-list { list-style: none; padding: 0; border-top: 1px solid rgba(201,169,110,.22); }
+  .field-list li { border-bottom: 1px solid rgba(201,169,110,.22); }
+  .field-list a { display: block; padding: 1.2rem 0; text-decoration: none; }
+  .field-date { display: block; font-size: 0.7rem; letter-spacing: 0.15em; color: var(--gold); margin-bottom: 0.4rem; }
+  .field-title { display: block; font-family: 'Noto Serif KR', serif; font-size: 1rem; color: var(--white); margin-bottom: 0.3rem; }
+  .field-desc { display: block; font-size: 0.8rem; color: var(--text-muted); line-height: 1.9; }
+  .field-list a:hover .field-title { color: var(--gold); }
+  .guide-head { max-width: 900px; margin: 0 auto 1.6rem; }
 </style>
 <script type="application/ld+json">
 {
@@ -101,6 +111,19 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "엘리트 이야기",
+  "url": "https://ellite-gangnam.com/blog.html",
+  "inLanguage": "ko-KR",
+  "publisher": {"@type": "Organization", "name": "강남 엘리트", "url": "https://ellite-gangnam.com"},
+  "blogPost": [
+    {"@type": "BlogPosting", "headline": "선정릉 가라오케 찾는다면, 선릉역 엘리트까지 가는 법", "url": "https://ellite-gangnam.com/seonjeongneung-karaoke.html", "datePublished": "2026-12-21", "author": {"@type": "Person", "name": "영준"}}
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -140,6 +163,25 @@
 </div>
 
 <div class="page-content">
+  <section class="field-notes">
+    <span class="section-label">FIELD NOTE</span>
+    <h2 class="section-title">현장 메모</h2>
+    <div class="section-divider"></div>
+    <p class="field-notes-intro">담당 영업 영준이 손님 맞으면서 생긴 얘기를 그때그때 적는 곳이다. 새 글이 위로 올라온다.</p>
+    <ul class="field-list">
+      <li><a href="seonjeongneung-karaoke.html">
+        <span class="field-date">2026.12.21</span>
+        <span class="field-title">선정릉 가라오케 찾다가 들어오셨다면</span>
+        <span class="field-desc">엘리트는 선정릉역이 아니라 선릉역 쪽이다. 지하철 한 정거장, 걸어서, 차로, 픽업으로 오는 법.</span>
+      </a></li>
+    </ul>
+  </section>
+
+  <div class="guide-head">
+    <span class="section-label">GUIDE</span>
+    <h2 class="section-title">이용 가이드</h2>
+    <div class="section-divider"></div>
+  </div>
   <div class="blog-grid">
     <a class="blog-card" href="cost-calculator.html">
       <span class="blog-tag">계산기</span>
