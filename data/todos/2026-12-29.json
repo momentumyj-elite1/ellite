@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-29",
+ "site": "ellite",
+ "note": "Claude가 12/28 순위와 점검 결과로 정리한 할 일 (자동 추출 목록은 11/25 데이터라 대체)",
+ "items": [
+  {
+   "title": "홈·이용 안내에서 '강남 엘리트 후기' 글로 링크 추가",
+   "target_file": "index.html",
+   "why": "후기 글로 들어오는 사이트 안 링크가 블로그 목록 1개뿐",
+   "evidence": "12/29 기준 내부 링크 1개",
+   "impressions": null,
+   "clicks": null,
+   "position": null,
+   "check": {
+    "method": "manual"
+   },
+   "how_to_check": "index.html 에 gangnam-elite-review.html 링크가 있으면 완료"
+  },
+  {
+   "title": "서치콘솔 내보내기 받아 data/gsc/ 에 넣기",
+   "target_file": null,
+   "why": "11/25 이후 데이터 없음",
+   "evidence": "마지막 내보내기 2026-11-25",
+   "impressions": null,
+   "clicks": null,
+   "position": null,
+   "check": {
+    "method": "manual"
+   },
+   "how_to_check": "data/gsc/ 에 2026-12 이후 CSV가 있으면 완료"
+  },
+  {
+   "title": "오시는 길 제목 유지·되돌리기 결정",
+   "target_file": "location.html",
+   "why": "'선릉 가라오케' 1페이지 이탈, '선릉 엘리트' 3위 상승",
+   "evidence": "12/19 9위 → 12/28 1페이지 없음",
+   "impressions": null,
+   "clicks": null,
+   "position": null,
+   "check": {
+    "method": "manual"
+   },
+   "how_to_check": "1/5 피드백 때 페이지별 클릭으로 결정"
+  },
+  {
+   "title": "'강남 엘리트' 평균 순위 10위 안 진입 확인",
+   "target_file": "index.html",
+   "why": "12/28 평균 11.8위, 1페이지 바로 아래",
+   "evidence": "클릭 27 · 노출 1,120 · 11.8위 (28일)",
+   "impressions": null,
+   "clicks": null,
+   "position": null,
+   "check": {
+    "method": "manual"
+   },
+   "how_to_check": "다음 회차 서치콘솔에서 평균 10위 이내면 완료"
+  }
+ ]
+}
