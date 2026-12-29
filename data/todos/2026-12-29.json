@@ -1,59 +1,128 @@
 {
  "date": "2026-12-29",
  "site": "ellite",
- "note": "Claude가 12/28 순위와 점검 결과로 정리한 할 일 (자동 추출 목록은 11/25 데이터라 대체)",
  "items": [
   {
-   "title": "홈·이용 안내에서 '강남 엘리트 후기' 글로 링크 추가",
-   "target_file": "index.html",
-   "why": "후기 글로 들어오는 사이트 안 링크가 블로그 목록 1개뿐",
-   "evidence": "12/29 기준 내부 링크 1개",
-   "impressions": null,
-   "clicks": null,
-   "position": null,
+   "title": "가격 페이지 제목·설명 다시 보기",
+   "target_file": "price.html",
+   "why": "노출 1,248인데 클릭률 0.72%, 평균 14.1위",
+   "evidence": "클릭 9 · 노출 1,248 · 14.1위",
+   "impressions": 1248,
+   "clicks": 9,
+   "position": 14.1,
    "check": {
-    "method": "manual"
+    "method": "title_changed",
+    "baseline": "강남 가라오케 주대 가격 | 1부 2부 · TC · 룸 이용료 안내"
    },
-   "how_to_check": "index.html 에 gangnam-elite-review.html 링크가 있으면 완료"
-  },
-  {
-   "title": "서치콘솔 내보내기 받아 data/gsc/ 에 넣기",
-   "target_file": null,
-   "why": "11/25 이후 데이터 없음",
-   "evidence": "마지막 내보내기 2026-11-25",
-   "impressions": null,
-   "clicks": null,
-   "position": null,
-   "check": {
-    "method": "manual"
-   },
-   "how_to_check": "data/gsc/ 에 2026-12 이후 CSV가 있으면 완료"
+   "how_to_check": "대상 파일의 <title> 이 이전과 달라졌으면 완료"
   },
   {
    "title": "오시는 길 제목 유지·되돌리기 결정",
    "target_file": "location.html",
-   "why": "'선릉 가라오케' 1페이지 이탈, '선릉 엘리트' 3위 상승",
-   "evidence": "12/19 9위 → 12/28 1페이지 없음",
-   "impressions": null,
-   "clicks": null,
-   "position": null,
+   "why": "12/19 제목 수정 효과 판단",
+   "evidence": "클릭 11 · 노출 486 · 12.3위",
+   "impressions": 486,
+   "clicks": 11,
+   "position": 12.3,
    "check": {
     "method": "manual"
    },
-   "how_to_check": "1/5 피드백 때 페이지별 클릭으로 결정"
+   "how_to_check": "1/5 피드백 때 12/19 이후 기간으로 결정"
   },
   {
-   "title": "'강남 엘리트' 평균 순위 10위 안 진입 확인",
+   "title": "'강남 엘리트' 평균 10위 안 진입 확인",
    "target_file": "index.html",
-   "why": "12/28 평균 11.8위, 1페이지 바로 아래",
-   "evidence": "클릭 27 · 노출 1,120 · 11.8위 (28일)",
-   "impressions": null,
-   "clicks": null,
-   "position": null,
+   "why": "평균 11.8위, 1페이지 바로 아래",
+   "evidence": "클릭 27 · 노출 1,120 · 11.8위",
+   "impressions": 1120,
+   "clicks": 27,
+   "position": 11.8,
    "check": {
     "method": "manual"
    },
    "how_to_check": "다음 회차 서치콘솔에서 평균 10위 이내면 완료"
+  },
+  {
+   "title": "사이트2 실적 내보내기 받기",
+   "target_file": null,
+   "why": "사이트2 10/27 이후 데이터 없음",
+   "evidence": "ellite2 data/gsc 마지막 2026-10-27",
+   "impressions": null,
+   "clicks": null,
+   "position": null,
+   "check": {
+    "method": "manual"
+   },
+   "how_to_check": "ellite2 data/gsc/ 에 2026-12 이후 CSV가 있으면 완료"
+  },
+  {
+   "title": "nonhyeon-guide.html 순위 올리기 (콘텐츠 보강)",
+   "target_file": "nonhyeon-guide.html",
+   "why": "노출은 있으나 순위 11~30위라 클릭이 안 나옴 — 순위부터 올려야 함",
+   "evidence": "노출 54 · 클릭 0 · 순위 16.7",
+   "impressions": 54,
+   "clicks": 0,
+   "position": 16.7,
+   "check": {
+    "method": "title_changed",
+    "baseline": "논현 가라오케 안내 | 강남 한복판 상권 정리"
+   },
+   "how_to_check": "대상 파일의 <title> 이 이전과 달라졌으면 완료"
+  },
+  {
+   "title": "yeoksam-guide.html 순위 올리기 (콘텐츠 보강)",
+   "target_file": "yeoksam-guide.html",
+   "why": "노출은 있으나 순위 11~30위라 클릭이 안 나옴 — 순위부터 올려야 함",
+   "evidence": "노출 50 · 클릭 0 · 순위 19.5",
+   "impressions": 50,
+   "clicks": 0,
+   "position": 19.5,
+   "check": {
+    "method": "title_changed",
+    "baseline": "역삼 가라오케 안내 | 테헤란로 회식·접대 자리"
+   },
+   "how_to_check": "대상 파일의 <title> 이 이전과 달라졌으면 완료"
+  },
+  {
+   "title": "gangnam-area-guide.html 순위 올리기 (콘텐츠 보강)",
+   "target_file": "gangnam-area-guide.html",
+   "why": "노출은 있으나 순위 11~30위라 클릭이 안 나옴 — 순위부터 올려야 함",
+   "evidence": "노출 26 · 클릭 0 · 순위 25.3",
+   "impressions": 26,
+   "clicks": 0,
+   "position": 25.3,
+   "check": {
+    "method": "title_changed",
+    "baseline": "강남 지역별 가라오케 비교 | 신사 논현 역삼 선릉"
+   },
+   "how_to_check": "대상 파일의 <title> 이 이전과 달라졌으면 완료"
+  },
+  {
+   "title": "'강남 가라오케 주대' 검색어 강화",
+   "target_file": null,
+   "why": "11~20위 — 조금만 개선하면 1페이지(10위 이내) 진입 가능",
+   "evidence": "순위 10.7, 노출 23",
+   "impressions": 23,
+   "clicks": 0,
+   "position": 10.7,
+   "check": {
+    "method": "manual"
+   },
+   "how_to_check": "자동 판별 불가 — 수동 확인"
+  },
+  {
+   "title": "'엘리트 강남' 검색어 강화",
+   "target_file": null,
+   "why": "11~20위 — 조금만 개선하면 1페이지(10위 이내) 진입 가능",
+   "evidence": "순위 11.2, 노출 11",
+   "impressions": 11,
+   "clicks": 2,
+   "position": 11.2,
+   "check": {
+    "method": "manual"
+   },
+   "how_to_check": "자동 판별 불가 — 수동 확인"
   }
- ]
+ ],
+ "note": "앞 4건은 Claude가 정리한 할 일, 뒤는 report.py 자동 추출 후보 (서치콘솔 2026-11-30~12-27 기준)"
 }
