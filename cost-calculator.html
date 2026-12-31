@@ -72,6 +72,10 @@
   .result-total .r-label { color: #f3e7cf; font-family: 'Noto Serif KR', serif; font-size: 1.02rem; }
   .result-total .r-amount { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 
+  .calc-unavailable { font-size: 0.92rem; color: var(--text); line-height: 1.8; }
+  .calc-unavailable strong { display: block; color: #f3e7cf; font-size: 1.08rem; margin-bottom: .5rem; }
+  .calc-unavailable a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+
   .calc-info { margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted); line-height: 1.9; }
   .calc-info li { margin-bottom: .6rem; padding-left: 1rem; position: relative; list-style: none; }
   .calc-info li::before { content: "·"; position: absolute; left: 0; color: var(--gold); }
@@ -166,7 +170,7 @@
   <div class="calc-wrap">
     <div class="calc-form">
       <div class="calc-field">
-        <label for="calc-day">방문 요일</label>
+        <label for="calc-day">방문 영업일</label>
         <select id="calc-day">
           <option value="mon">월요일</option>
           <option value="tue">화요일</option>
@@ -176,7 +180,7 @@
           <option value="sat">토요일</option>
           <option value="sun">일요일</option>
         </select>
-        <p class="calc-hint">※ 새벽 시간은 그 전날 밤 기준입니다.</p>
+        <p class="calc-hint">계산기에서 입실 시각은 해당 영업일 오후 5시부터 다음 날 오후 4시 30분까지 30분 단위로 선택합니다. 예: 토요일 새벽 1시는 금요일 영업일입니다. 일요일 영업은 월요일 오후 3시에 마감합니다.</p>
       </div>
       <div class="calc-field">
         <label for="calc-start">방문 시작 시각</label>
@@ -189,6 +193,7 @@
       <div class="calc-field">
         <label for="calc-people">방문 인원</label>
         <select id="calc-people"></select>
+        <p class="calc-hint">기본값은 2명·1시간입니다. 한 룸은 손님 최대 10명, 매니저 포함 최대 20명입니다. 그보다 많으면 룸 구성 확인이 필요합니다.</p>
       </div>
       <div class="calc-field">
         <label for="calc-managers">매니저 인원</label>
@@ -203,7 +208,7 @@
     <div class="calc-info">
       <ul>
         <li>표시된 금액은 현금 결제 기준이며, 결제 수단에 따라 금액이 달라질 수 있습니다.</li>
-        <li>의무 병 수 기준으로 계산된 최소 금액입니다. 주류를 추가하시면 병당 1부 100,000원 / 2부 110,000원이 더해집니다.</li>
+        <li>기본 룸 1개와 의무 병 수 기준으로 계산된 최소 금액입니다. 주류를 추가하시면 병당 1부 100,000원 / 2부 110,000원이 더해집니다.</li>
         <li>주류 종류와 룸 구성에 따라 실제 금액은 달라질 수 있습니다.</li>
         <li>정확한 금액은 문의 주시면 안내해 드립니다.</li>
       </ul>
@@ -228,7 +233,7 @@
 
       <h2>1부와 2부</h2>
       <p>입실하시는 시각으로 정해지며, 이용 중에 시간이 넘어가도 바뀌지 않습니다.</p>
-      <p>평일과 금요일은 새벽 1시, 토요일과 일요일은 자정이 기준입니다. 그 전에 입실하시면 1부, 이후면 2부입니다.</p>
+      <p>월~금 영업일은 익일 새벽 1시부터, 토·일 영업일은 익일 자정부터 2부입니다. 그 전 입실은 1부입니다. 일요일 영업은 월요일 오후 3시에 마감합니다.</p>
       <p>1부가 주대와 TC 모두 낮으므로, 예산을 줄이고 싶으시면 입실 시각을 앞당기시는 편이 유리합니다.</p>
       <p>자세한 예약 절차는 <a href="reservation-guide.html">예약 안내</a> 페이지에, 항목별 설명은 <a href="entertainment-cost.html">강남 접대 비용</a> 페이지에 정리되어 있습니다.</p>
     </div>
@@ -279,48 +284,68 @@ function toggleDrawer(btn) {
   for (var _h2 = 0; _h2 <= 16; _h2++) startOrder.push(_h2);
   var startSlots = [];
   startOrder.forEach(function (h) {
-    startSlots.push([h * 60, pad2(h) + ':00']);
-    startSlots.push([h * 60 + 30, pad2(h) + ':30']);
+    var dayPrefix = h < 17 ? '익일 ' : '';
+    startSlots.push([h * 60, dayPrefix + pad2(h) + ':00']);
+    startSlots.push([h * 60 + 30, dayPrefix + pad2(h) + ':30']);
   });
   function fill(sel, items, def) {
     sel.innerHTML = items.map(function (it) {
       return '<option value="' + it[0] + '"' + (it[0] === def ? ' selected' : '') + '>' + it[1] + '</option>';
     }).join('');
   }
-  // 기본값: 접속 시각에서 다음 30분 단위 (예: 01:30→02:00, 02:10→02:30)
-  var _snow = new Date();
-  var _defStart = (Math.floor((_snow.getHours() * 60 + _snow.getMinutes()) / 30) + 1) * 30;
-  if (_defStart >= 1440) _defStart -= 1440;
-  fill($('calc-start'), startSlots, _defStart);
+  // 서울 시간 기준 다음 30분 입실 시각과 그 시각의 영업일을 함께 선택합니다.
+  // 17:00 이전의 시각은 전날 영업일에 속합니다.
+  var now = new Date(Date.now() + 9 * 60 * 60 * 1000);
+  var nextSlot = new Date((Math.floor(now.getTime() / (30 * 60 * 1000)) + 1) * 30 * 60 * 1000);
+  var days = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  var defaultStart = nextSlot.getUTCHours() * 60 + nextSlot.getUTCMinutes();
+  var defaultDay = days[(nextSlot.getUTCDay() + (defaultStart < 17 * 60 ? 6 : 0)) % 7];
+  $('calc-day').value = defaultDay;
+  fill($('calc-start'), startSlots, defaultStart);
   var stay = []; for (var s = 1; s <= 8; s++) stay.push([s, s + '시간']);
-  fill($('calc-stay'), stay, 3);
+  fill($('calc-stay'), stay, 1);
   var ppl = []; for (var p = 1; p <= 15; p++) ppl.push([p, p + '명']);
-  fill($('calc-people'), ppl, 4);
+  fill($('calc-people'), ppl, 2);
   var mgr = []; for (var m = 0; m <= 15; m++) mgr.push([m, m + '명']);
-  fill($('calc-managers'), mgr, 4);
+  fill($('calc-managers'), mgr, 2);
 
-  function isFirstPart(day, hour) {
-    // 부 판정 — 입실 시각 기준
-    if (WEEKDAYS.indexOf(day) !== -1) {
-      // 평일·금: 17:00~00:59 → 1부, 01:00~15:00 → 2부
-      return (hour >= 17) || (hour === 0);
-    } else {
-      // 토·일: 17:00~23:59 → 1부, 00:00~15:00 → 2부
-      return (hour >= 17);
-    }
+  function isFirstPart(day, minute) {
+    // 부 판정 — 입실 시각 기준. 익일 00:00(토·일) / 01:00(월~금)부터 2부.
+    return minute >= 17 * 60 || (WEEKDAYS.indexOf(day) !== -1 && minute < 60);
+  }
+
+  function showUnavailable(title, detail) {
+    $('calc-result').innerHTML = '<div class="calc-unavailable"><strong>' + title + '</strong>' + detail + '</div>';
   }
 
   function calc() {
     var day = $('calc-day').value;
     var startMin = parseInt($('calc-start').value, 10);
-    var hour = Math.floor(startMin / 60);
     var stayH = parseInt($('calc-stay').value, 10);
     var people = parseInt($('calc-people').value, 10);
     var managers = parseInt($('calc-managers').value, 10);
     var mgrStatus = document.getElementById('calc-mgr-status');
-    if (mgrStatus) mgrStatus.style.display = (managers !== people) ? '' : 'none';
+    if (mgrStatus) mgrStatus.style.display = managerManuallySet ? '' : 'none';
 
-    var first = isFirstPart(day, hour);
+    // 영업일 순서(당일 17:00~익일 16:30)를 연속된 분으로 바꿉니다.
+    // 일요일은 익일(월요일) 15:00에 마감하므로 그 시각부터 입실 불가입니다.
+    var businessStartMin = startMin < 17 * 60 ? startMin + 24 * 60 : startMin;
+    var sundayClose = (24 + 15) * 60;
+    if (day === 'sun' && (businessStartMin >= sundayClose || businessStartMin + stayH * 60 > sundayClose)) {
+      showUnavailable('해당 시간은 일요일 영업 마감 시간에 해당합니다.',
+        '일요일 영업은 월요일 오후 3시에 마감합니다. 입실 시각이나 이용 시간을 조정해 주세요.');
+      return;
+    }
+
+    // 가장 큰 룸은 손님 최대 10명, 매니저 포함 최대 20명입니다.
+    // 룸 분할 시 각 방의 의무 병 수와 이용료가 달라져 정확한 자동 견적이 불가능합니다.
+    if (people > 10 || people + managers > 20) {
+      showUnavailable('룸 구성 확인이 필요한 인원입니다.',
+        '한 룸은 손님 최대 10명, 매니저 포함 최대 20명까지 이용 가능합니다. 룸을 나누는 방식에 따라 의무 병 수와 룸 이용료가 달라지므로 정확한 예상 금액은 아래 전화 또는 카카오톡으로 문의해 주세요. <a href="group-booking.html">단체 예약 안내 보기</a>');
+      return;
+    }
+
+    var first = isFirstPart(day, startMin);
     var buLabel = first ? '1부' : '2부';
 
     // 병 수
@@ -348,7 +373,7 @@ function toggleDrawer(btn) {
       '<div class="result-line"><span class="r-label">주대</span><span class="r-detail">' + buLabel + ' · ' + bottles + '병</span><span class="r-amount">' + fmt(judae) + '</span></div>' +
       noteHtml +
       '<div class="result-line"><span class="r-label">TC</span><span class="r-detail">매니저 ' + managers + '명 × ' + stayH + '시간</span><span class="r-amount">' + fmt(tc) + '</span></div>' +
-      '<div class="result-line"><span class="r-label">룸 이용료</span><span class="r-detail"></span><span class="r-amount">' + fmt(rt) + '</span></div>' +
+      '<div class="result-line"><span class="r-label">룸 이용료</span><span class="r-detail">기본 룸 1개</span><span class="r-amount">' + fmt(rt) + '</span></div>' +
       '<div class="result-divider"></div>' +
       '<div class="result-total"><span class="r-label">최소 예상 금액</span><span class="r-amount">' + fmt(total) + '</span></div>';
   }
@@ -374,14 +399,6 @@ function toggleDrawer(btn) {
     syncManagersToPeople();
     calc();
   });
-  // 방문 요일 기본값: 접속 당일 (0시~6시 사이는 영업 기준상 전날 밤이므로 전날 요일)
-  (function () {
-    var days = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
-    var now = new Date();
-    var d = now.getDay();
-    if (now.getHours() < 6) { d = (d + 6) % 7; }
-    $('calc-day').value = days[d];
-  })();
   syncManagersToPeople();
   calc();
 })();

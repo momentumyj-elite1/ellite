@@ -33,156 +33,114 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
+  /* Homepage — readable black / warm gold editorial layout */
+  .home-page { --text-muted: #c5bdb0; }
+  .home-page nav { padding: .9rem 2rem; }
+  .home-page .nav-links { gap: clamp(.75rem, 1.7vw, 1.6rem); }
+  .home-page .nav-links a { font-size: .91rem; letter-spacing: .02em; font-weight: 400; }
+  .home-page .nav-tel { font-size: .9rem; font-weight: 500; min-height: 44px; display: flex; align-items:center; }
+  .home-page .nav-hamburger { min-width:44px; min-height:44px; justify-content:center; align-items:center; }
+  .home-page .nav-drawer { top: 74px; max-height: calc(100dvh - 145px); overflow:auto; }
+  .home-page .nav-drawer a { font-size: 1rem; letter-spacing: .02em; }
+  .home-page a:focus-visible, .home-page button:focus-visible, .home-page summary:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
+  .hero { min-height: 650px; display:grid; align-items:center; position:relative; isolation:isolate; overflow:hidden; margin-top:75px; background:#14120e; }
+  .hero-bg { position:absolute; inset:0; background-image:url('room-wide.jpg'); background-position:center 60%; background-size:cover; z-index:-2; }
+  .hero::after { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg, rgba(10,10,10,.98) 0%,rgba(10,10,10,.94) 24%,rgba(10,10,10,.78) 47%,rgba(10,10,10,.18) 82%),linear-gradient(0deg,rgba(10,10,10,.45),transparent 45%); }
+  .hero-content { width:min(100% - 3rem,1200px); margin:0 auto; padding:4.5rem 0; }
+  .hero-sub { font-family:'Cormorant Garamond',serif; font-weight:600; font-size:1rem; letter-spacing:.25em; color:var(--gold-light); margin-bottom:1rem; }
+  .hero-title { font-family:'Noto Serif KR', serif; color:#fff6e6; font-size:clamp(2.6rem,5.2vw,4.65rem); font-weight:700; line-height:1.22; letter-spacing:-.035em; margin-bottom:.9rem; }
+  .hero-title-kr { color:var(--gold-light); font-size:1.12rem; font-weight:500; margin-bottom:1.2rem; }
+  .hero-desc { font-size:1.04rem; color:#f2e9db; max-width:480px; line-height:1.85; font-weight:400; margin-bottom:1.65rem; }
+  .hero-cta { display:flex; align-items:center; flex-wrap:wrap; gap:.8rem; }
+  .btn-gold,.btn-outline { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:50px; padding:.75rem 1.4rem; text-decoration:none; font-size:.95rem; letter-spacing:0; font-weight:600; border:1px solid var(--gold); transition:background .2s,color .2s; text-align:center; }
+  .btn-gold { background:var(--gold-light); color:#17120c; border-color:var(--gold-light); }
+  .btn-gold:hover { background:#f3dfa9; }
+  .btn-outline { color:#f0dbad; background:rgba(10,10,10,.28); }
+  .btn-outline:hover { background:rgba(201,169,110,.16); }
+  .hero-note { margin-top:1.2rem; color:#e3d7c5; font-size:.88rem; line-height:1.65; }
+  .hero-image-note { position:absolute; right:1.4rem; bottom:.8rem; font-size:.74rem; color:#fff4e0; padding:.25rem .5rem; background:rgba(0,0,0,.55); }
+  .home-section { max-width:1100px; padding:3.8rem 2rem; margin:auto; scroll-margin-top:90px; }
+  .home-section .section-label { font-size:.82rem; letter-spacing:.22em; }
+  .home-section .section-title { font-size:clamp(1.6rem,3.3vw,2.25rem); letter-spacing:-.025em; }
+  .home-section .section-divider { margin-bottom:1.2rem; }
+  .home-section p { font-size:1rem; color:var(--text-muted); line-height:1.85; }
+  .about-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:rgba(201,169,110,.2); border:1px solid rgba(201,169,110,.2); }
+  .stat-box { background:#181612; padding:1.4rem .6rem; text-align:center; }
+  .stat-num { font-family:'Noto Serif KR',serif; font-size:clamp(1.15rem,2.8vw,1.65rem); font-weight:700; color:var(--gold-light); display:block; line-height:1.4; }
+  .stat-label { font-size:.88rem; color:var(--text-muted); margin-top:.35rem; display:block; font-weight:400; }
+  .about-stats-wrap { background:#11100f; padding:0 max(1rem,calc((100% - 1100px)/2)); }
+  .about-copy { margin-top:1.15rem; }
+  .price-summary { background:linear-gradient(125deg,#211b12,#141311); padding:1.45rem; display:flex; align-items:center; justify-content:space-between; gap:1.3rem; border:1px solid rgba(201,169,110,.38); margin:1.3rem 0; }
+  .price-summary strong { font-size:clamp(1.8rem,4vw,2.5rem); color:var(--gold-light); display:block; font-weight:700; line-height:1.25; }
+  .price-summary .summary-label { color:#f2e9db; font-size:.95rem; }
+  .price-summary .summary-note { font-size:.88rem; margin-top:.35rem; }
+  .price-scroll { overflow-x:auto; margin-top:1rem; border:1px solid rgba(201,169,110,.22); scrollbar-color:#8e7043 #161411; }
+  .price-scroll table { min-width:460px; width:100%; border-collapse:collapse; }
+  .price-scroll th,.price-scroll td { padding:.8rem .5rem; font-size:.95rem; text-align:center; }
+  .price-scroll thead { background:#201a12; }
+  .price-scroll tbody tr:nth-child(even) { background:rgba(201,169,110,.04); }
+  .price-scroll thead th { color:#f8e5bd!important; }
+  .table-hint { display:none; font-size:.83rem!important; }
+  .price-notes { color:var(--text-muted); padding-left:1.2rem; font-size:.9rem; line-height:1.8; }
+  .price-notes li { margin:.35rem 0; }
+  .section-links { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-top:1.2rem; }
+  .section-links a { color:var(--gold-light); font-weight:500; text-decoration:none; border-bottom:1px solid rgba(201,169,110,.5); padding:.25rem 0; }
+  .section-links a:hover { color:white; }
+  .room-layout { display:grid; grid-template-columns:1.1fr 1fr; gap:2.2rem; align-items:center; }
+  .room-layout figure { margin:0; }
+  .room-layout img { width:100%; max-width:100%; height:300px; object-fit:cover; border:1px solid rgba(201,169,110,.22); display:block; }
+  .room-layout figcaption { color:var(--text-muted); font-size:.8rem; margin-top:.4rem; }
+  .room-list { margin:1.1rem 0; padding-left:1.15rem; color:var(--text-muted); font-size:1rem; }
+  .room-list li { margin:.5rem 0; }
+  .event-box { display:flex; gap:1.2rem; justify-content:space-between; align-items:center; padding:1.6rem; border:1px solid rgba(201,169,110,.45); background:linear-gradient(110deg,#251e13,#181512); }
+  .event-box h2 { color:#fae9c1; font-size:clamp(1.35rem,2.8vw,1.75rem); margin-bottom:.45rem; }
+  .event-box p { font-size:.95rem; }
+  .faq-list { margin-top:1.5rem; border-top:1px solid rgba(201,169,110,.3); }
+  .faq-item { border-bottom:1px solid rgba(201,169,110,.23); }
+  .faq-item summary { position:relative; list-style:none; cursor:pointer; color:#f6e9d1; font-size:1rem; font-weight:500; padding:1rem 2rem 1rem 0; line-height:1.55; }
+  .faq-item summary::-webkit-details-marker { display:none; }
+  .faq-item summary::after { content:'+'; position:absolute; right:.15rem; top:1rem; color:var(--gold-light); font-size:1.25rem; line-height:1.3; }
+  .faq-item[open] summary::after { content:'−'; }
+  .faq-item p { padding:0 2rem 1.2rem 0; font-size:.95rem; }
+  .faq-item p a { color:var(--gold-light); }
+  .muted-panel { background:#131211; border-top:1px solid rgba(201,169,110,.12); border-bottom:1px solid rgba(201,169,110,.12); }
+  .home-page .float-cta { right:1.3rem; bottom:1.4rem; gap:.6rem; }
+  .home-page .float-btn { width:auto; height:48px; border-radius:6px; padding:0 1rem; font-size:.94rem; font-weight:600; gap:.45rem; }
+  .home-page .float-btn:hover { transform:none; filter:brightness(1.08); }
+  .home-page .footer-info { font-size:.9rem; letter-spacing:0; }
+  .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  @media (min-width:769px) and (max-width:1020px) {
+    .home-page .nav-links,.home-page .nav-tel { display:none; }
+    .home-page .nav-hamburger { display:flex; }
   }
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    background-image: url('https://static.wixstatic.com/media/ee8a66_5239b728d7e94a82b125d1073c6a2b49~mv2.png/v1/fill/w_979,h_504,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/ellite.png');
-    background-size: cover;
-    background-position: center;
-    filter: brightness(0.25);
+  @media (max-width:768px) {
+    .home-page nav { padding:.75rem 1rem; }
+    .home-page .nav-drawer { top:69px; padding:1rem 1.3rem; }
+    .hero { margin-top:69px; min-height:auto; align-items:end; padding-top:210px; }
+    .hero-bg { background-position:center top; background-size:auto 360px; background-repeat:no-repeat; background-color:#15120f; }
+    .hero::after { background:linear-gradient(0deg,#100e0b 0%,#100e0b 44%,rgba(16,14,11,.82) 60%,rgba(16,14,11,.12) 87%); }
+    .hero-content { width:calc(100% - 2.2rem); padding:1.8rem 0 2.6rem; }
+    .hero-sub { font-size:.82rem; letter-spacing:.16em; margin-bottom:.6rem; }
+    .hero-title { font-size:clamp(2rem,7.5vw,3rem); }
+    .hero-title-kr { font-size:1rem; }
+    .hero-desc { font-size:.98rem; }
+    .hero-cta { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; }
+    .btn-gold,.btn-outline { padding:.65rem .65rem; font-size:.91rem; }
+    .hero-image-note { top:.4rem; bottom:auto; right:.6rem; }
+    .home-section { padding:2.5rem 1.1rem; scroll-margin-top:80px; }
+    .about-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .stat-box { padding:.9rem .5rem; }
+    .price-summary,.event-box { flex-direction:column; align-items:stretch; gap:.9rem; padding:1.2rem; }
+    .price-scroll th,.price-scroll td { padding:.65rem .3rem; font-size:.88rem; }
+    .table-hint { display:block; margin-top:.6rem; }
+    .room-layout { grid-template-columns:1fr; gap:1.25rem; }
+    .room-layout img { height:auto; aspect-ratio:16/10; }
+    .home-page .float-cta { left:0; right:0; bottom:0; flex-direction:row; gap:.5rem; background:rgba(14,12,10,.97); padding:.65rem .85rem calc(.65rem + env(safe-area-inset-bottom)); border-top:1px solid rgba(201,169,110,.32); }
+    .home-page .float-btn { flex:1; width:auto; height:46px; min-width:0; border-radius:4px; box-shadow:none; }
+    .home-page footer { padding-bottom:calc(6rem + env(safe-area-inset-bottom)); }
   }
-  .hero-bg::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,169,110,0.15) 0%, transparent 70%);
-  }
-  .hero-content { position: relative; z-index: 2; padding: 2rem; }
-  .hero-sub {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.9rem;
-    letter-spacing: 0.5em;
-    color: var(--gold);
-    margin-bottom: 1.5rem;
-    opacity: 0;
-    animation: fadeUp 1s ease 0.3s forwards;
-  }
-  .hero-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(3.5rem, 10vw, 7rem);
-    font-weight: 400;
-    line-height: 1.0;
-    color: var(--white);
-    letter-spacing: 0.05em;
-    margin-bottom: 0.5rem;
-    opacity: 0;
-    animation: fadeUp 1s ease 0.5s forwards;
-  }
-  .hero-title em { font-style: italic; color: var(--gold); }
-  .hero-title-kr {
-    font-family: 'Noto Serif KR', serif;
-    font-size: clamp(1rem, 3vw, 1.5rem);
-    letter-spacing: 0.4em;
-    color: var(--text-muted);
-    margin-bottom: 2.5rem;
-    opacity: 0;
-    animation: fadeUp 1s ease 0.7s forwards;
-  }
-  .hero-divider {
-    width: 60px; height: 1px;
-    background: var(--gold);
-    margin: 0 auto 2.5rem;
-    opacity: 0;
-    animation: fadeUp 1s ease 0.9s forwards;
-  }
-  .hero-desc {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    max-width: 500px;
-    line-height: 2;
-    letter-spacing: 0.05em;
-    margin-bottom: 3rem;
-    opacity: 0;
-    animation: fadeUp 1s ease 1.1s forwards;
-  }
-  .hero-cta {
-    display: inline-flex;
-    gap: 1rem;
-    opacity: 0;
-    animation: fadeUp 1s ease 1.3s forwards;
-  }
-  .btn-gold {
-    background: var(--gold); color: var(--black);
-    padding: 0.9rem 2.5rem; text-decoration: none;
-    font-size: 0.8rem; letter-spacing: 0.2em; font-weight: 500;
-    transition: all 0.3s;
-  }
-  .btn-gold:hover { background: var(--gold-light); }
-  .btn-outline {
-    border: 1px solid var(--gold); color: var(--gold);
-    padding: 0.9rem 2.5rem; text-decoration: none;
-    font-size: 0.8rem; letter-spacing: 0.2em;
-    transition: all 0.3s;
-  }
-  .btn-outline:hover { background: rgba(201,169,110,0.1); }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .home-page * { transition:none!important; } }
 
-  /* ABOUT */
-  .about-section { max-width: 1100px; margin: 0 auto; padding: 6rem 2rem; }
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
-  .about-text p { color: var(--text-muted); font-size: 0.9rem; line-height: 2.2; margin-bottom: 1.5rem; }
-  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(201,169,110,0.15); }
-  .stat-box { background: var(--dark2); padding: 2.5rem; text-align: center; }
-  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 600; color: var(--gold); line-height: 1; display: block; }
-  .stat-label { font-size: 0.75rem; letter-spacing: 0.15em; color: var(--text-muted); margin-top: 0.5rem; display: block; }
-
-  /* FEATURES */
-  .features-wrap { background: var(--dark2); }
-  .features-inner { max-width: 1100px; margin: 0 auto; padding: 6rem 2rem; }
-  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
-  .feature-card { border: 1px solid rgba(201,169,110,0.15); padding: 2.5rem 2rem; transition: border-color 0.3s; }
-  .feature-card:hover { border-color: rgba(201,169,110,0.4); }
-  .feature-icon { font-size: 1.5rem; color: var(--gold); margin-bottom: 1.2rem; display: block; }
-  .feature-title { font-family: 'Noto Serif KR', serif; font-size: 1.05rem; font-weight: 600; color: var(--white); margin-bottom: 0.8rem; }
-  .feature-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 2; }
-  .feature-card-img { background-size: cover; background-position: center; position: relative; overflow: hidden; padding: 0; border: none; }
-  .feature-card-overlay {
-    position: relative; z-index: 2;
-    padding: 2.5rem 2rem;
-    background: linear-gradient(to top, rgba(10,10,10,0.92) 60%, rgba(10,10,10,0.5) 100%);
-    min-height: 220px; display: flex; flex-direction: column; justify-content: flex-end;
-    transition: background 0.3s;
-  }
-  .feature-card-img:hover .feature-card-overlay { background: linear-gradient(to top, rgba(10,10,10,0.97) 60%, rgba(10,10,10,0.7) 100%); }
-
-  /* QUICK LINKS */
-  .quick-links { max-width: 1100px; margin: 0 auto; padding: 5rem 2rem; }
-  .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(201,169,110,0.15); margin-top: 3rem; }
-  .quick-card {
-    background: var(--dark);
-    padding: 2.5rem 2rem;
-    text-decoration: none;
-    text-align: center;
-    transition: background 0.3s;
-    display: block;
-  }
-  .quick-card:hover { background: var(--dark2); }
-  .quick-icon { font-size: 2rem; display: block; margin-bottom: 1rem; }
-  .quick-name { font-family: 'Noto Serif KR', serif; font-size: 1rem; color: var(--white); margin-bottom: 0.5rem; display: block; }
-  .quick-desc { font-size: 0.75rem; color: var(--text-muted); line-height: 1.8; }
-  .quick-arrow { display: block; color: var(--gold); margin-top: 1rem; font-size: 0.8rem; letter-spacing: 0.2em; }
-
-  @media (max-width: 768px) {
-    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
-    .features-grid { grid-template-columns: 1fr; }
-    .quick-grid { grid-template-columns: repeat(2, 1fr); }
-    .hero-cta { flex-direction: column; align-items: center; }
-  }
-.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 </style>
 <script type="application/ld+json">
 {
@@ -241,7 +199,7 @@
       "name": "강남 엘리트 가격은 얼마인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "주대는 술 한 병 기준 1부 10만원, 2부 11만원입니다. TC는 매니저 1명·1시간 기준 1부 13만원, 2부 14만원이고, 룸 이용료는 기본 5만원입니다. 2명이 1부에 1시간 이용하시면 최소 41만원부터입니다."
+        "text": "주대는 술 한 병 기준 1부 10만원, 2부 11만원입니다. TC는 매니저 1명·1시간 기준 1부 13만원, 2부 14만원이고, 룸 이용료는 기본 5만원입니다. 2명이 1부에 1시간, 현금·기본 룸 기준으로 이용하시면 최소 41만원부터입니다."
       }
     },
     {
@@ -249,7 +207,7 @@
       "name": "2명이서 2시간 이용하면 총 얼마인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "술 1병, 매니저 2명, 기본 룸 기준으로 1부는 67만원, 2부는 72만원부터입니다. 술 종류와 룸 종류에 따라 달라지니 정확한 금액은 문의해 주세요."
+        "text": "술 1병, 매니저 2명, 기본 룸·현금 결제 기준으로 1부는 67만원, 2부는 72만원부터입니다. 할인 미반영 기준이며 술 종류와 룸 종류에 따라 달라지니 정확한 금액은 문의해 주세요."
       }
     },
     {
@@ -281,7 +239,7 @@
       "name": "1부와 2부는 어떻게 나뉘나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "입실 시각으로 정해지며 이용 중에는 바뀌지 않습니다. 평일과 금요일은 새벽 1시 이전 입실이면 1부, 토요일과 일요일은 자정 이전 입실이면 1부입니다. 1부가 주대와 TC 모두 낮습니다."
+        "text": "입실 시각으로 정해지며 이용 중에는 바뀌지 않습니다. 월~금 영업일은 익일 새벽 1시부터, 토·일 영업일은 익일 자정부터 2부이며 그 전 입실은 1부입니다. 1부가 주대와 TC 모두 낮습니다."
       }
     },
     {
@@ -382,10 +340,10 @@
   }, true);
 </script>
 </head>
-<body>
+<body class="home-page">
 
 <nav>
-  <a href="index.html" class="nav-logo">ELITE</a>
+  <a href="index.html" class="nav-logo" aria-label="강남 엘리트 홈">ELITE</a>
   <ul class="nav-links">
     <li><a href="index.html" class="active">강남 엘리트</a></li>
     <li><a href="gangnam-elite.html">이용 안내</a></li>
@@ -397,7 +355,7 @@
   </ul>
   <div class="nav-right">
     <a href="tel:010-8145-1911" class="nav-tel">📞 예약문의</a>
-    <button class="nav-hamburger" onclick="toggleDrawer(this)" aria-label="메뉴">
+    <button class="nav-hamburger" onclick="toggleDrawer(this)" aria-label="메뉴" aria-controls="navDrawer" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -413,237 +371,36 @@
   <a href="tel:010-8145-1911" class="drawer-tel">📞 010-8145-1911</a>
 </div>
 
-<div class="hero">
-  <div class="hero-bg"></div>
+<main id="main-content">
+<div class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-content">
-    <p class="hero-sub">GANGNAM · KARAOKE · PREMIUM</p>
-    <h1 class="hero-title"><em>Elite</em><span class="visually-hidden"> 선릉 엘리트 · 강남 가라오케 엘리트</span></h1>
-    <p class="hero-title-kr">구 사라있네, 지금은 엘리트입니다</p>
-    <div class="hero-divider"></div>
-    <p class="hero-desc">
-      선릉역 1번 출구 도보 5분, 강남 가라오케 엘리트.<br>
-      합리적인 가격 · 365일 연중무휴 · 많은 매니저 상시 대기
-    </p>
-    <div class="hero-cta">
-      <a href="tel:010-8145-1911" class="btn-gold">예약 문의</a>
-      <a href="price.html" class="btn-outline">가격 안내</a>
-    </div>
+    <p class="hero-sub">ELITE · GANGNAM KARAOKE</p>
+    <h1 class="hero-title" id="hero-title">강남 엘리트<br>가라오케</h1>
+    <p class="hero-title-kr">구 사라있네, 지금은 엘리트입니다.</p>
+    <p class="hero-desc">선릉역 1번 출구 도보 5분.<br>프라이빗 룸과 음향 시설, 방문 전에 확인하는 이용 요금.</p>
+    <div class="hero-cta"><a href="cost-calculator.html" class="btn-gold">예상 비용 계산</a><a href="tel:010-8145-1911" class="btn-outline">예약 문의</a></div>
+    <p class="hero-note">가격·영업시간·위치 안내를 한곳에서 확인하세요.</p>
+  </div>
+  <span class="hero-image-note">공간 참고 이미지</span>
+</div>
+<div class="about-stats-wrap">
+  <div class="about-stats" aria-label="방문 정보 요약">
+    <div class="stat-box"><span class="stat-num">도보 5분</span><span class="stat-label">선릉역 1번 출구</span></div>
+    <div class="stat-box"><span class="stat-num">프라이빗 룸</span><span class="stat-label">노래방 음향 시설</span></div>
+    <div class="stat-box"><span class="stat-num">연중무휴</span><span class="stat-label">일요일 영업은 월요일 15시 마감</span></div>
+    <div class="stat-box"><span class="stat-num">무료 픽업</span><span class="stat-label">강남권 · 위치별 안내</span></div>
   </div>
 </div>
-
-<section class="about-section">
-  <div class="about-grid">
-    <div class="about-text">
-      <span class="section-label">ABOUT ELITE</span>
-      <h2 class="section-title">선릉역 인근<br>프리미엄 가라오케</h2>
-      <div class="section-divider"></div>
-      <p>강남 엘리트(구 사라있네)는 세련된 분위기와 수준 높은 서비스를 자랑하는 강남 가라오케입니다.</p>
-      <p>세심한 인테리어와 고급스러운 조명이 어우러져, 편하게 시간을 보내실 수 있는 공간입니다.</p>
-      <p>강남권 전역에서 무료 픽업 서비스를 제공하며, 합리적인 가격으로 믿고 방문하실 수 있습니다.</p>
-    </div>
-    <div>
-      <div class="about-stats">
-        <div class="stat-box"><span class="stat-num">365</span><span class="stat-label">연중무휴</span></div>
-        <div class="stat-box"><span class="stat-num">24H</span><span class="stat-label">운영시간</span></div>
-        <div class="stat-box"><span class="stat-num">5분</span><span class="stat-label">선릉역 1번 출구</span></div>
-        <div class="stat-box"><span class="stat-num">무료</span><span class="stat-label">강남권 픽업 (위치별 안내)</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="features-wrap">
-  <div class="features-inner">
-    <span class="section-label">WHY ELITE</span>
-    <h2 class="section-title">엘리트만의 특별함</h2>
-    <div class="section-divider"></div>
-    <div class="features-grid">
-      <div class="feature-card">
-        <span class="feature-icon">💎</span>
-        <p class="feature-title">합리적인 가격</p>
-        <p class="feature-desc">합리적인 금액으로 가성비 있게 즐기실 수 있습니다. 초저녁 할인 이벤트로 더욱 합리적인 가격 제공.</p>
-      </div>
-      <div class="feature-card feature-card-img" style="background-image:url('https://static.wixstatic.com/media/ee8a66_ffb64eb23a1c44d3a13bd90285f5ed8e~mv2.png/v1/crop/x_29,y_0,w_964,h_1364/fill/w_239,h_338,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/qqqqqe_edited.png')">
-        <div class="feature-card-overlay">
-          <span class="feature-icon">🏆</span>
-          <p class="feature-title">넓은 룸과 음향 시설</p>
-          <p class="feature-desc">넓은 프라이빗 룸. 현대적인 모던 인테리어와 음향 시설을 갖추고 있습니다.</p>
-        </div>
-      </div>
-      <div class="feature-card feature-card-img" style="background-image:url('https://static.wixstatic.com/media/ee8a66_e7d0e9312edd4ff59219e712be5d655d~mv2.png/v1/crop/x_0,y_260,w_887,h_1254/fill/w_239,h_338,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/124124124.png')">
-        <div class="feature-card-overlay">
-          <span class="feature-icon">⏰</span>
-          <p class="feature-title">연중무휴 24시간</p>
-          <p class="feature-desc">24시간 운영합니다. 공휴일 포함 연중무휴이며, 일요일 장사는 월요일 오후 3시에 마감합니다.</p>
-        </div>
-      </div>
-      <div class="feature-card feature-card-img" style="background-image:url('https://static.wixstatic.com/media/ee8a66_5504c9a2e5784e9e8a3353261ca11216~mv2.jpg/v1/crop/x_0,y_32,w_736,h_1041/fill/w_239,h_338,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/vip_edited.jpg')">
-        <div class="feature-card-overlay">
-          <span class="feature-icon">👑</span>
-          <p class="feature-title">VIP 전담 서비스</p>
-          <p class="feature-desc">입장부터 이용까지 매니저가 안내해 드립니다.</p>
-        </div>
-      </div>
-      <div class="feature-card feature-card-img" style="background-image:url('https://static.wixstatic.com/media/ee8a66_a0cdd84c3f6747f0bc4997d61b15302e~mv2.png/v1/crop/x_0,y_209,w_1152,h_1629/fill/w_239,h_338,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/%EC%9D%B4%EB%AF%B8%EC%A7%80.png')">
-        <div class="feature-card-overlay">
-          <span class="feature-icon">🎵</span>
-          <p class="feature-title">프리미엄 음향</p>
-          <p class="feature-desc">노래방 시스템이 전 룸에 기본으로 갖춰져 있습니다.</p>
-        </div>
-      </div>
-      <div class="feature-card">
-        <span class="feature-icon">🚗</span>
-        <p class="feature-title">편리한 접근성</p>
-        <p class="feature-desc">강남 대치동 중심부 위치. 2호선 선릉역 1번 출구 도보 5분. 발렛 파킹은 문의 시 안내해 드립니다.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ===== EVENT 배너: 이벤트 확정 시 아래 h3/p 문구만 교체하세요 ===== -->
-<section style="max-width:1100px;margin:0 auto;padding:0 2rem 5rem">
-  <div style="border:1px solid rgba(201,169,110,.45);background:linear-gradient(120deg,rgba(201,169,110,.10),rgba(201,169,110,.03));padding:2.2rem 2rem;text-align:center">
-    <span class="section-label">EVENT</span>
-    <h3 style="font-family:'Noto Serif KR',serif;font-size:clamp(1.2rem,3vw,1.6rem);margin:.6rem 0 .4rem;color:#f3e7cf">첫 방문 5만원 할인</h3>
-    <p style="color:rgba(243,231,207,.65);font-size:.92rem;line-height:1.9;margin-bottom:1.2rem">처음 오시는 분께 5만원 할인해 드립니다.<br>2시간 이상 이용하시는 경우 적용됩니다.<br>문의 주시면 자세히 안내해 드립니다.</p>
-    <a href="tel:010-8145-1911" style="display:inline-block;border:1px solid rgba(201,169,110,.8);color:#e8d5ae;padding:.7rem 1.8rem;font-size:.85rem;letter-spacing:.12em;text-decoration:none">이벤트 알림 받기</a>
-  </div>
-</section>
-
-<section class="quick-links">
-  <span class="section-label">QUICK MENU</span>
-  <h2 class="section-title">바로가기</h2>
-  <div class="section-divider"></div>
-  <div class="quick-grid">
-    <a href="price.html" class="quick-card">
-      <span class="quick-icon">💰</span>
-      <span class="quick-name">가격안내</span>
-      <span class="quick-desc">1부 ₩100,000부터<br>합리적인 가격 정찰제</span>
-      <span class="quick-arrow">VIEW →</span>
-    </a>
-    <a href="blog.html" class="quick-card">
-      <span class="quick-icon">📖</span>
-      <span class="quick-name">블로그</span>
-      <span class="quick-desc">가라오케 이용 가이드<br>강남 접대 정보</span>
-      <span class="quick-arrow">VIEW →</span>
-    </a>
-    <a href="gangnam-elite-review.html" class="quick-card">
-      <span class="quick-icon">📝</span>
-      <span class="quick-name">강남 엘리트 후기</span>
-      <span class="quick-desc">후기 찾기 전에<br>현장 담당이 적은 글</span>
-      <span class="quick-arrow">VIEW →</span>
-    </a>
-    <a href="location.html" class="quick-card">
-      <span class="quick-icon">📍</span>
-      <span class="quick-name">오시는 길</span>
-      <span class="quick-desc">선릉역 1번 출구<br>도보 5분</span>
-      <span class="quick-arrow">VIEW →</span>
-    </a>
-  </div>
-</section>
-
-<div style="text-align:center;padding:0 2rem 5rem;">
-  <a href="cost-calculator.html" class="btn-gold">내 조건으로 예상 비용 계산해보기 →</a>
-</div>
-
-<section style="max-width:1100px;margin:0 auto;padding:5rem 2rem;text-align:center;">
-  <span class="section-label">FREE PICKUP</span>
-  <h2 class="section-title">강남권 전 지역 무료 픽업</h2>
-  <div class="section-divider" style="margin-left:auto;margin-right:auto;"></div>
-  <p style="color:var(--text-muted);font-size:0.9rem;line-height:2.2;max-width:700px;margin:0 auto 1rem;">
-    강남 엘리트 가라오케는 강남권 어디에 계시든 고급 차량으로 무료 픽업해 드립니다.<br>
-    강남역 · 역삼 · 논현 · 신논현 · 삼성동 · 선릉 · 대치동 · 삼성중앙 · 언주 · 매봉 등<br>
-    강남 전역에서 편리하게 방문하실 수 있습니다.<br>
-    계신 위치와 상황에 따라 안내해 드리니 문의 주시면 바로 확인해 드립니다.
-  </p>
-  <p style="color:var(--text-muted);font-size:0.85rem;line-height:2;max-width:700px;margin:0 auto;">
-    강남 가라오케를 찾고 계신다면 엘리트로 문의 주세요.<br>
-    24시간 연중무휴 상담 가능합니다.
-  </p>
-</section>
-
-<section class="quick-links">
-  <span class="section-label">AREA</span>
-  <h2 class="section-title">지역별 안내</h2>
-  <div class="section-divider"></div>
-  <p style="color:var(--text-muted);font-size:0.9rem;line-height:2;max-width:700px;margin:0 0 1rem;">강남 각 지역에서 오시는 방법과 상권 특징을 정리했습니다. 1차 자리 위치에 따라 이동 경로가 달라지니 참고해 주세요.</p>
-  <div class="quick-grid">
-    <a href="seolleung-guide.html" class="quick-card">
-      <span class="quick-icon">📍</span>
-      <span class="quick-name">선릉 하이퍼블릭 안내</span>
-      <span class="quick-desc">선릉역 접대·회식<br>2차 동선 정리</span>
-      <span class="quick-arrow">VIEW →</span>
-    </a>
-    <a href="yeoksam-guide.html" class="quick-card">
-      <span class="quick-icon">🏢</span>
-      <span class="quick-name">역삼 가라오케 안내</span>
-      <span class="quick-desc">테헤란로<br>회식·접대 자리</span>
-      <span class="quick-arrow">VIEW →</span>
-    </a>
-    <a href="nonhyeon-guide.html" class="quick-card">
-      <span class="quick-icon">🌃</span>
-      <span class="quick-name">논현 가라오케 안내</span>
-      <span class="quick-desc">강남 한복판<br>상권 정리</span>
-      <span class="quick-arrow">VIEW →</span>
-    </a>
-    <a href="sinsa-guide.html" class="quick-card">
-      <span class="quick-icon">✨</span>
-      <span class="quick-name">신사 가라오케 안내</span>
-      <span class="quick-desc">가로수길·압구정<br>상권 정리</span>
-      <span class="quick-arrow">VIEW →</span>
-    </a>
-    <a href="gangnam-area-guide.html" class="quick-card">
-      <span class="quick-icon">🗺️</span>
-      <span class="quick-name">강남 지역별 비교</span>
-      <span class="quick-desc">지역별 상권<br>한눈에 비교</span>
-      <span class="quick-arrow">VIEW →</span>
-    </a>
-  </div>
-</section>
-
-
-<!-- ===== SEO 본문 보강: 소개 ===== -->
-<section style="max-width:900px;margin:0 auto;padding:5rem 2rem 3rem;">
-  <span class="section-label">ELITE GUIDE</span>
-  <h2 class="section-title">강남 가라오케 엘리트,<br>처음이신가요?</h2>
-  <div class="section-divider"></div>
-  <div style="color:var(--text-muted);font-size:0.95rem;line-height:2.1;margin-top:1.6rem;">
-    <p style="margin-bottom:1.3rem;">강남 엘리트(구 사라있네)는 서울 강남구 대치동, 2호선 선릉역에서 도보 5분 거리에 있습니다. 선릉역과 가까워 선릉 엘리트로 찾아오시는 분도 많고, 넓은 프라이빗 룸에서 노래와 대화를 나누기 좋은 자리입니다. 강남에서 엘리트가라오케를 처음 찾는 분이라도 헤매지 않으시도록, 도착부터 이용까지 담당 매니저가 순서대로 안내해 드립니다.</p>
-    <p style="margin-bottom:1.3rem;">엘리트는 룸 컨디션과 음향까지 '분위기'에 신경 쓴 공간입니다. 노래방 음향이 전 룸에 갖춰져 있어 거래처 접대 자리부터 오랜만의 친구 모임, 생일·기념일 같은 특별한 날까지 폭넓게 어울립니다. 자리마다 잔과 세팅이 미리 준비되어, 인원과 상황에 맞춰 부담 없이 이용하실 수 있습니다.</p>
-    <p>강남 가라오케, 선릉 가라오케를 찾고 계신다면 위치와 이용 방법이 궁금하실 텐데요. 하이퍼블릭으로 어떻게 진행되는지, 입장할 때 필요한 것과 기본 주류는 <a href="gangnam-elite.html" style="color:#e8d5ae">강남 엘리트 하이퍼블릭 이용 안내</a>에 정리해 두었습니다. 아래 자주 묻는 질문과 가격 안내, 오시는 길 페이지에서 필요한 정보를 확인하실 수 있습니다. 더 궁금한 점은 전화나 카카오톡으로 문의 주시면 24시간 안내해 드립니다.</p>
-  </div>
-</section>
-
-<!-- ===== SEO 본문 보강: 별칭 안내 ===== -->
-<section style="max-width:900px;margin:0 auto;padding:3rem 2rem;">
-  <span class="section-label">FORMERLY</span>
-  <h2 class="section-title">'사라있네'가<br>엘리트로 바뀌었습니다</h2>
-  <div class="section-divider"></div>
-  <div style="color:var(--text-muted);font-size:0.95rem;line-height:2.1;margin-top:1.6rem;">
-    <p style="margin-bottom:1.3rem;">엘리트의 예전 상호는 '사라있네'입니다. 지금은 상호가 엘리트로 바뀌었지만, 예전 이름을 기억하시는 분들이 '강남 사라있네', '엘리트 사라있네'처럼 찾으시는 경우가 많습니다.</p>
-    <p>그래서 '사라있네'로 찾아오시는 분들도 같은 곳을 안내받으실 수 있도록 예전 이름을 함께 적어 둡니다. 상호만 바뀌었고 위치는 선릉역 1번 출구 도보 5분 그대로이며, 궁금한 점은 전화나 카카오톡으로 문의 주시면 됩니다.</p>
-  </div>
-</section>
-
-<!-- ===== SEO 본문 보강: 이런 날 추천 ===== -->
-<section style="max-width:900px;margin:0 auto;padding:3rem 2rem;">
-  <span class="section-label">FOR YOU</span>
-  <h2 class="section-title">이런 날, 엘리트를 찾습니다</h2>
-  <div class="section-divider"></div>
-  <div style="color:var(--text-muted);font-size:0.95rem;line-height:2.1;margin-top:1.6rem;">
-    <p style="margin-bottom:1.3rem;"><strong style="color:#e8d5ae;font-weight:600;">거래처 접대·비즈니스 자리</strong><br>중요한 손님을 모실 때는 분위기와 응대가 반이라고들 합니다. 조용하면서도 격이 있는 프라이빗 룸에서, 상대가 편하게 느낄 수 있는 자리를 준비해 드립니다. 강남 접대 장소를 고민하신다면 좋은 선택이 됩니다.</p>
-    <p style="margin-bottom:1.3rem;"><strong style="color:#e8d5ae;font-weight:600;">오랜만의 모임·회식 2차</strong><br>밥과 술로 이어진 자리를 제대로 마무리하고 싶을 때, 노래와 대화가 함께 되는 공간이 필요합니다. 인원이 많아도 여유 있게 앉을 수 있어 단체 모임에도 적합합니다.</p>
-    <p><strong style="color:#e8d5ae;font-weight:600;">생일·기념일 같은 특별한 날</strong><br>1년에 몇 번 없는 날은 기억에 남게 챙기고 싶기 마련입니다. 분위기 있는 조명과 세팅으로 특별한 하루를 완성해 드립니다.</p>
-  </div>
-</section>
-
 <!-- ===== 인원별 예상 총액 ===== -->
-<section id="price-total" style="max-width:900px;margin:0 auto;padding:3rem 2rem;">
+<section id="price-total" class="home-section">
   <span class="section-label">PRICE TABLE</span>
-  <h2 class="section-title">강남 엘리트<br>인원별 예상 총액</h2>
+  <h2 class="section-title">강남 엘리트 인원별 예상 총액</h2>
   <div class="section-divider"></div>
-  <p style="color:var(--text-muted);font-size:0.95rem;line-height:2.1;margin-top:1.6rem;">매니저 수를 손님 수와 같게 맞추고, 의무술 병수와 기본 룸으로 계산한 최소 기준 금액입니다.</p>
-  <div style="overflow-x:auto;margin-top:1.2rem;">
+  <p>매니저 수를 손님 수와 동일하게 맞추고 기본 룸·의무술·현금 결제를 기준으로 계산한 최소 예상 금액입니다.</p>
+  <div class="price-summary"><div><span class="summary-label">2명 · 1시간 · 1부 예시</span><strong>41만원부터</strong><p class="summary-note">주대 1병 + TC 2명 + 기본 룸 이용료 · 첫 방문 할인 미반영</p></div><a href="cost-calculator.html" class="btn-gold">내 조건으로 비용 계산</a></div>
+  <p class="table-hint">표를 좌우로 밀어 1부·2부 금액을 확인하세요.</p>
+  <div class="price-scroll" tabindex="0" role="region" aria-label="인원별 예상 총액표">
     <table style="width:100%;min-width:460px;border-collapse:collapse;color:var(--text-muted);font-size:0.92rem;">
       <caption class="visually-hidden">인원·이용 시간별 최소 총액 (주대 + TC + 룸 이용료)</caption>
       <thead>
@@ -659,86 +416,43 @@
       </tbody>
     </table>
   </div>
-  <ul style="color:var(--text-muted);font-size:0.85rem;line-height:1.9;margin-top:1.2rem;padding-left:1.1rem;">
+  <ul class="price-notes">
     <li>계산 기준: 주대 1부 10만원·2부 11만원(병당), TC 1부 13만원·2부 14만원(매니저 1명·1시간), 룸 이용료 기본 5만원.</li>
     <li>의무술은 4명까지 1병, 5명부터 2병이며, 이용 4시간째와 8시간째에 1병씩 더해집니다.</li>
     <li>술 종류, VIP 룸 등 룸 종류, 추가 주문에 따라 금액이 달라집니다. 첫 방문 할인은 반영하지 않았습니다.</li>
-    <li>7명 이상이나 3시간 이상은 <a href="cost-calculator.html" style="color:#e8d5ae">예상 비용 계산기</a>로 확인하시거나 문의해 주세요.</li>
+    <li>7~10명이나 3시간 이상은 <a href="cost-calculator.html" style="color:#e8d5ae">예상 비용 계산기</a>에서 확인하세요. 11명 이상은 룸을 나누므로 별도 안내가 필요합니다.</li>
   </ul>
+  <div class="section-links"><a href="price.html">주대·TC·룸 이용료 상세 보기 →</a></div>
 </section>
 
-<!-- ===== SEO 본문 보강: FAQ ===== -->
-<section style="max-width:900px;margin:0 auto;padding:3rem 2rem 5rem;">
-  <span class="section-label">FAQ</span>
-  <h2 class="section-title">강남 엘리트 자주 묻는 질문</h2>
-  <div class="section-divider"></div>
-  <div style="margin-top:1.8rem;">
-    <div style="border-top:1px solid rgba(201,169,110,.22);padding:1.4rem 0;">
-      <p style="color:#f3e7cf;font-family:'Noto Serif KR',serif;font-size:1.02rem;margin-bottom:.7rem;">Q. 강남 엘리트 가격은 얼마인가요?</p>
-      <p style="color:var(--text-muted);font-size:0.92rem;line-height:2;">주대는 술 한 병 기준 1부 10만원, 2부 11만원입니다. TC는 매니저 1명·1시간 기준 1부 13만원, 2부 14만원이고, 룸 이용료는 기본 5만원입니다. 2명이 1부에 1시간 이용하시면 최소 41만원부터입니다. 항목별 설명은 <a href="price.html" style="color:#e8d5ae">가격 안내</a>에서 보실 수 있습니다.</p>
-    </div>
-    <div style="border-top:1px solid rgba(201,169,110,.22);padding:1.4rem 0;">
-      <p style="color:#f3e7cf;font-family:'Noto Serif KR',serif;font-size:1.02rem;margin-bottom:.7rem;">Q. 2명이서 2시간 이용하면 총 얼마인가요?</p>
-      <p style="color:var(--text-muted);font-size:0.92rem;line-height:2;">술 1병, 매니저 2명, 기본 룸 기준으로 1부는 67만원, 2부는 72만원부터입니다. 술 종류와 룸 종류에 따라 달라지니 정확한 금액은 문의해 주세요.</p>
-    </div>
-    <div style="border-top:1px solid rgba(201,169,110,.22);padding:1.4rem 0;">
-      <p style="color:#f3e7cf;font-family:'Noto Serif KR',serif;font-size:1.02rem;margin-bottom:.7rem;">Q. 강남 엘리트 주소와 위치는 어디인가요?</p>
-      <p style="color:var(--text-muted);font-size:0.92rem;line-height:2;">서울 강남구 대치동 890-38 지하 1층입니다. 2호선 선릉역 1번 출구에서 도보 약 5분 거리입니다. 자세한 길은 <a href="location.html" style="color:#e8d5ae">강남 엘리트 위치·오시는 길</a>에서 확인하실 수 있습니다.</p>
-    </div>
-    <div style="border-top:1px solid rgba(201,169,110,.22);padding:1.4rem 0;">
-      <p style="color:#f3e7cf;font-family:'Noto Serif KR',serif;font-size:1.02rem;margin-bottom:.7rem;">Q. 사라있네가 엘리트로 바뀌었나요?</p>
-      <p style="color:var(--text-muted);font-size:0.92rem;line-height:2;">네, 예전 상호 '사라있네'가 지금의 엘리트로 바뀌었습니다. 같은 이름을 쓰는 다른 곳도 있으니, 선릉역 1번 출구 근처 대치동 매장인지 확인해 주세요.</p>
-    </div>
-    <div style="border-top:1px solid rgba(201,169,110,.22);padding:1.4rem 0;">
-      <p style="color:#f3e7cf;font-family:'Noto Serif KR',serif;font-size:1.02rem;margin-bottom:.7rem;">Q. 하이퍼블릭인가요, 가라오케인가요?</p>
-      <p style="color:var(--text-muted);font-size:0.92rem;line-height:2;">상호는 가라오케에 가깝지만, 업계에서는 하이퍼블릭이라고 부르기도 합니다. 프라이빗 룸에서 매니저와 함께 술자리를 즐기는 곳입니다.</p>
-    </div>
-    <div style="border-top:1px solid rgba(201,169,110,.22);padding:1.4rem 0;">
-      <p style="color:#f3e7cf;font-family:'Noto Serif KR',serif;font-size:1.02rem;margin-bottom:.7rem;">Q. 1부와 2부는 어떻게 나뉘나요?</p>
-      <p style="color:var(--text-muted);font-size:0.92rem;line-height:2;">입실 시각으로 정해지며 이용 중에는 바뀌지 않습니다. 평일과 금요일은 새벽 1시 이전 입실이면 1부, 토요일과 일요일은 자정 이전 입실이면 1부입니다. 1부가 주대와 TC 모두 낮습니다.</p>
-    </div>
-    <div style="border-top:1px solid rgba(201,169,110,.22);padding:1.4rem 0;">
-      <p style="color:#f3e7cf;font-family:'Noto Serif KR',serif;font-size:1.02rem;margin-bottom:.7rem;">Q. 의무술은 몇 병인가요?</p>
-      <p style="color:var(--text-muted);font-size:0.92rem;line-height:2;">4명까지 1병, 5명부터 2병으로 시작합니다. 이용 4시간째에 1병, 8시간째에 1병이 더해집니다. 의무술은 방 단위로 계산됩니다.</p>
-    </div>
-    <div style="border-top:1px solid rgba(201,169,110,.22);padding:1.4rem 0;">
-      <p style="color:#f3e7cf;font-family:'Noto Serif KR',serif;font-size:1.02rem;margin-bottom:.7rem;">Q. 영업시간이 어떻게 되나요?</p>
-      <p style="color:var(--text-muted);font-size:0.92rem;line-height:2;">24시간 운영하며, 공휴일과 명절에도 영업합니다. 일요일 장사만 월요일 오후 3시에 마감합니다. 자세한 안내는 <a href="hours.html" style="color:#e8d5ae">영업시간 페이지</a>에서 확인하실 수 있습니다.</p>
-    </div>
-    <div style="border-top:1px solid rgba(201,169,110,.22);padding:1.4rem 0;">
-      <p style="color:#f3e7cf;font-family:'Noto Serif KR',serif;font-size:1.02rem;margin-bottom:.7rem;">Q. 예약은 꼭 해야 하나요?</p>
-      <p style="color:var(--text-muted);font-size:0.92rem;line-height:2;">예약 없이도 방문하실 수 있습니다. 다만 금요일과 토요일 밤에는 자리가 먼저 차는 편이라 미리 문의해 주시는 것을 권해 드립니다.</p>
-    </div>
-    <div style="border-top:1px solid rgba(201,169,110,.22);padding:1.4rem 0;">
-      <p style="color:#f3e7cf;font-family:'Noto Serif KR',serif;font-size:1.02rem;margin-bottom:.7rem;">Q. 예약금이 있나요?</p>
-      <p style="color:var(--text-muted);font-size:0.92rem;line-height:2;">예약금은 받지 않습니다. 자리가 시작될 때 계산합니다.</p>
-    </div>
-    <div style="border-top:1px solid rgba(201,169,110,.22);padding:1.4rem 0;">
-      <p style="color:#f3e7cf;font-family:'Noto Serif KR',serif;font-size:1.02rem;margin-bottom:.7rem;">Q. 혼자 가도 되나요?</p>
-      <p style="color:var(--text-muted);font-size:0.92rem;line-height:2;">네, 혼자 오셔도 됩니다. 여성 손님끼리 오셔도 이용하실 수 있습니다.</p>
-    </div>
-    <div style="border-top:1px solid rgba(201,169,110,.22);padding:1.4rem 0;">
-      <p style="color:#f3e7cf;font-family:'Noto Serif KR',serif;font-size:1.02rem;margin-bottom:.7rem;">Q. 술을 못 마셔도 되나요?</p>
-      <p style="color:var(--text-muted);font-size:0.92rem;line-height:2;">괜찮습니다. 의무술 주문은 필요하지만, 한 사람이 정해진 양을 마셔야 하는 것은 아닙니다.</p>
-    </div>
-    <div style="border-top:1px solid rgba(201,169,110,.22);padding:1.4rem 0;">
-      <p style="color:#f3e7cf;font-family:'Noto Serif KR',serif;font-size:1.02rem;margin-bottom:.7rem;">Q. 도착하면 어떻게 하면 되나요?</p>
-      <p style="color:var(--text-muted);font-size:0.92rem;line-height:2;">입구에서 예약자 성함 대신 담당 영업 이름 '영준'을 말씀해 주시면 룸으로 안내해 드립니다.</p>
-    </div>
-    <div style="border-top:1px solid rgba(201,169,110,.22);padding:1.4rem 0;">
-      <p style="color:#f3e7cf;font-family:'Noto Serif KR',serif;font-size:1.02rem;margin-bottom:.7rem;">Q. 주차와 픽업이 되나요?</p>
-      <p style="color:var(--text-muted);font-size:0.92rem;line-height:2;">가게 앞에서 발렛 파킹을 이용하실 수 있고 비용은 1만원이며, 방문 전 미리 문의해 주시면 지원해 드립니다. 강남권 무료 픽업도 운영하니 계신 위치를 알려주세요.</p>
-    </div>
-    <div style="border-top:1px solid rgba(201,169,110,.22);padding:1.4rem 0;">
-      <p style="color:#f3e7cf;font-family:'Noto Serif KR',serif;font-size:1.02rem;margin-bottom:.7rem;">Q. 첫 방문 할인이 있나요?</p>
-      <p style="color:var(--text-muted);font-size:0.92rem;line-height:2;">처음 오시는 분께 5만원을 할인해 드립니다. 2시간 이상 이용하시는 경우에 적용됩니다.</p>
-    </div>
-    <div style="border-top:1px solid rgba(201,169,110,.22);border-bottom:1px solid rgba(201,169,110,.22);padding:1.4rem 0;">
-      <p style="color:#f3e7cf;font-family:'Noto Serif KR',serif;font-size:1.02rem;margin-bottom:.7rem;">Q. 단체는 몇 명까지 되나요?</p>
-      <p style="color:var(--text-muted);font-size:0.92rem;line-height:2;">가장 큰 룸은 손님 10명까지 이용하실 수 있고, 그보다 많으면 룸을 나눠 안내해 드립니다. 룸을 나누는 방식에 따라 의무술 병수가 달라질 수 있습니다.</p>
-    </div>
-  </div>
-</section>
+
+<div class="muted-panel"><section class="home-section room-layout" id="room">
+  <figure><img src="room-large.jpg" alt="넓은 가라오케 룸 참고 이미지" width="1600" height="900" loading="lazy" decoding="async"><figcaption>공간 참고 이미지 · 룸 배정은 인원과 현장 상황에 따라 달라집니다.</figcaption></figure>
+  <div><span class="section-label">ABOUT ELITE</span><h2 class="section-title">선릉역 인근 프리미엄 가라오케</h2><p>강남 엘리트(구 사라있네)는 선릉역 가까운 곳에 위치한 하이퍼블릭·가라오케입니다. 넓은 프라이빗 룸과 노래방 음향 시설이 마련되어 있으며 입장부터 이용까지 담당자가 안내해 드립니다.</p><ul class="room-list"><li>거래처 접대, 회식 및 모임 등 인원에 맞는 룸 안내</li><li>가장 큰 룸은 손님 10명까지 · 그 이상은 분리 배정</li><li>기본 주류·접객 비용·룸 이용료 별도 안내</li></ul><div class="section-links"><a href="gangnam-elite.html">시설 및 이용 안내 →</a><a href="group-booking.html">단체 룸 안내 →</a><a href="gangnam-elite-review.html">현장 담당의 후기 안내 →</a></div></div>
+</section></div>
+<section class="home-section" id="event"><div class="event-box"><div><span class="section-label">FIRST VISIT</span><h2>첫 방문 5만원 할인</h2><p>처음 방문하시고 2시간 이상 이용하시는 경우 적용됩니다. 자세한 조건은 방문 전에 문의해 주세요.</p></div><a href="tel:010-8145-1911" class="btn-outline">할인 문의</a></div></section>
+<section class="home-section" id="faq"><span class="section-label">FAQ</span><h2 class="section-title">강남 엘리트 자주 묻는 질문</h2><p>궁금하신 항목을 눌러 내용을 확인해 주세요.</p><div class="faq-list">
+    <details class="faq-item"><summary>Q. 강남 엘리트 가격은 얼마인가요?</summary><p>주대는 술 한 병 기준 1부 10만원, 2부 11만원입니다. TC는 매니저 1명·1시간 기준 1부 13만원, 2부 14만원이고, 룸 이용료는 기본 5만원입니다. 2명이 1부에 1시간, 현금·기본 룸 기준으로 이용하시면 최소 41만원부터입니다. 항목별 설명은 <a href="price.html" style="color:#e8d5ae">가격 안내</a>에서 보실 수 있습니다.</p></details>
+    <details class="faq-item"><summary>Q. 2명이서 2시간 이용하면 총 얼마인가요?</summary><p>술 1병, 매니저 2명, 기본 룸·현금 결제 기준으로 1부는 67만원, 2부는 72만원부터입니다. 할인 미반영 기준이며 술 종류와 룸 종류에 따라 달라지니 정확한 금액은 문의해 주세요.</p></details>
+    <details class="faq-item"><summary>Q. 강남 엘리트 주소와 위치는 어디인가요?</summary><p>서울 강남구 대치동 890-38 지하 1층입니다. 2호선 선릉역 1번 출구에서 도보 약 5분 거리입니다. 자세한 길은 <a href="location.html" style="color:#e8d5ae">강남 엘리트 위치·오시는 길</a>에서 확인하실 수 있습니다.</p></details>
+    <details class="faq-item"><summary>Q. 사라있네가 엘리트로 바뀌었나요?</summary><p>네, 예전 상호 '사라있네'가 지금의 엘리트로 바뀌었습니다. 같은 이름을 쓰는 다른 곳도 있으니, 선릉역 1번 출구 근처 대치동 매장인지 확인해 주세요.</p></details>
+    <details class="faq-item"><summary>Q. 하이퍼블릭인가요, 가라오케인가요?</summary><p>상호는 가라오케에 가깝지만, 업계에서는 하이퍼블릭이라고 부르기도 합니다. 프라이빗 룸에서 매니저와 함께 술자리를 즐기는 곳입니다.</p></details>
+    <details class="faq-item"><summary>Q. 1부와 2부는 어떻게 나뉘나요?</summary><p>입실 시각으로 정해지며 이용 중에는 바뀌지 않습니다. 월~금 영업일은 익일 새벽 1시부터, 토·일 영업일은 익일 자정부터 2부이며 그 전 입실은 1부입니다. 1부가 주대와 TC 모두 낮습니다.</p></details>
+    <details class="faq-item"><summary>Q. 의무술은 몇 병인가요?</summary><p>4명까지 1병, 5명부터 2병으로 시작합니다. 이용 4시간째에 1병, 8시간째에 1병이 더해집니다. 의무술은 방 단위로 계산됩니다.</p></details>
+    <details class="faq-item"><summary>Q. 영업시간이 어떻게 되나요?</summary><p>24시간 운영하며, 공휴일과 명절에도 영업합니다. 일요일 장사만 월요일 오후 3시에 마감합니다. 자세한 안내는 <a href="hours.html" style="color:#e8d5ae">영업시간 페이지</a>에서 확인하실 수 있습니다.</p></details>
+    <details class="faq-item"><summary>Q. 예약은 꼭 해야 하나요?</summary><p>예약 없이도 방문하실 수 있습니다. 다만 금요일과 토요일 밤에는 자리가 먼저 차는 편이라 미리 문의해 주시는 것을 권해 드립니다.</p></details>
+    <details class="faq-item"><summary>Q. 예약금이 있나요?</summary><p>예약금은 받지 않습니다. 자리가 시작될 때 계산합니다.</p></details>
+    <details class="faq-item"><summary>Q. 혼자 가도 되나요?</summary><p>네, 혼자 오셔도 됩니다. 여성 손님끼리 오셔도 이용하실 수 있습니다.</p></details>
+    <details class="faq-item"><summary>Q. 술을 못 마셔도 되나요?</summary><p>괜찮습니다. 의무술 주문은 필요하지만, 한 사람이 정해진 양을 마셔야 하는 것은 아닙니다.</p></details>
+    <details class="faq-item"><summary>Q. 도착하면 어떻게 하면 되나요?</summary><p>입구에서 예약자 성함 대신 담당 영업 이름 '영준'을 말씀해 주시면 룸으로 안내해 드립니다.</p></details>
+    <details class="faq-item"><summary>Q. 주차와 픽업이 되나요?</summary><p>가게 앞에서 발렛 파킹을 이용하실 수 있고 비용은 1만원이며, 방문 전 미리 문의해 주시면 지원해 드립니다. 강남권 무료 픽업도 운영하니 계신 위치를 알려주세요.</p></details>
+    <details class="faq-item"><summary>Q. 첫 방문 할인이 있나요?</summary><p>처음 오시는 분께 5만원을 할인해 드립니다. 2시간 이상 이용하시는 경우에 적용됩니다.</p></details>
+    <details class="faq-item"><summary>Q. 단체는 몇 명까지 되나요?</summary><p>가장 큰 룸은 손님 10명까지 이용하실 수 있고, 그보다 많으면 룸을 나눠 안내해 드립니다. 룸을 나누는 방식에 따라 의무술 병수가 달라질 수 있습니다.</p></details>
+  </div><div class="section-links"><a href="karaoke-faq.html">이용 FAQ 더 보기 →</a><a href="reservation-guide.html">예약 절차 안내 →</a></div></section>
+
+<div class="muted-panel"><section class="home-section" id="location"><span class="section-label">LOCATION & PICKUP</span><h2 class="section-title">선릉역에서 오시는 길</h2><p>서울특별시 강남구 대치동 890-38 지하 1층 · 선릉역 1번 출구 도보 약 5분입니다. 강남권 무료 픽업과 발렛 파킹(1만원, 사전 문의 시 지원)도 안내해 드립니다.</p><div class="section-links"><a href="location.html">지도·상세 위치 →</a><a href="hours.html">요일별 영업시간 →</a><a href="reservation-guide.html">방문 절차 →</a></div></section></div>
+<section class="home-section" id="guide"><span class="section-label">GUIDE</span><h2 class="section-title">지역별 안내와 현장 메모</h2><p>강남 각 지역에서 오시는 방법과 방문 전 궁금한 내용을 정리했습니다.</p><div class="section-links"><a href="blog.html">블로그·현장 메모 →</a><a href="seolleung-guide.html">선릉</a><a href="yeoksam-guide.html">역삼</a><a href="nonhyeon-guide.html">논현</a><a href="sinsa-guide.html">신사</a><a href="gangnam-area-guide.html">강남 지역 비교</a></div></section>
+</main>
 
 <footer>
   <span class="footer-logo">ELITE</span>
@@ -752,14 +466,15 @@
 </footer>
 
 <div class="float-cta">
-  <a href="tel:010-8145-1911" class="float-btn float-btn-tel" title="전화 문의">📞</a>
-  <a href="https://open.kakao.com/o/sz2MASAi" class="float-btn float-btn-kakao" target="_blank" title="카카오 문의">💬</a>
+  <a href="tel:010-8145-1911" class="float-btn float-btn-tel" aria-label="전화 문의"><span aria-hidden="true">☎</span> 전화 문의</a>
+  <a href="https://open.kakao.com/o/sz2MASAi" class="float-btn float-btn-kakao" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 문의"><span aria-hidden="true">💬</span> 카톡 문의</a>
 </div>
 </body>
 <script>
 function toggleDrawer(btn) {
-  btn.classList.toggle('open');
-  document.getElementById('navDrawer').classList.toggle('open');
+  const open = btn.classList.toggle('open');
+  document.getElementById('navDrawer').classList.toggle('open', open);
+  btn.setAttribute('aria-expanded', String(open));
 }
 </script>
 </html>
