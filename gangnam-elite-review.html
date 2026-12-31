@@ -86,6 +86,20 @@
   ]
 }
 </script>
+<!-- Google Ads 전환: 카톡·전화 버튼 클릭 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18645406377"></script>
+<script>
+  gtag('config', 'AW-18645406377');
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    var label = null;
+    if (h.indexOf('tel:') === 0) label = 'U0U0CMGIwdkdEKml6bpF';
+    else if (h.indexOf('open.kakao.com') !== -1) label = 'ZszqCL6IwdkdEKml6bpF';
+    if (label) gtag('event', 'conversion', { 'send_to': 'AW-18645406377/' + label, 'value': 1.0, 'currency': 'KRW' });
+  }, true);
+</script>
 </head>
 <body>
 
